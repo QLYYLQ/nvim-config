@@ -17,6 +17,7 @@ This is a LazyVim-based Neovim configuration. LazyVim is a Neovim setup powered 
   - `keymaps.lua` - Custom keymaps (loaded on VeryLazy event)
   - `autocmds.lua` - Autocommands (loaded on VeryLazy event)
 - `lua/plugins/` - Plugin specs (all files auto-imported by lazy.nvim)
+- `lua/lib/` - Custom modules (not auto-loaded)
 - `colors/` - Custom colorschemes
 
 **Plugin Pattern**: Each file in `lua/plugins/` returns a table (or list of tables) conforming to lazy.nvim spec format. To disable a LazyVim default plugin, return `{ "plugin/name", enabled = false }`.
@@ -33,6 +34,7 @@ This is a LazyVim-based Neovim configuration. LazyVim is a Neovim setup powered 
 **Treesitter** (`lua/plugins/treesitter_stable.lua`): Auto-install disabled for stability; parsers installed: lua, vim, vimdoc, query, python, bash, json, markdown, yaml, toml
 
 **Notable Plugins**:
+- `agentic.nvim` - Claude Code integration via ACP with native chat sidebar + diff preview (see Claude Code section below)
 - `multicursor.nvim` - Multi-cursor editing (Alt+j/k to add cursors, `<leader>m*` for match-based operations)
 - `yazi.nvim` - File manager integration (`<leader>-` current file, `<leader>fw` cwd, `<C-up>` toggle)
 - `vimtex` - LaTeX editing with Zathura viewer
@@ -45,6 +47,32 @@ This is a LazyVim-based Neovim configuration. LazyVim is a Neovim setup powered 
 **Proxy** (`lua/config/lazy.lua`): 配置了 `http://127.0.0.1:7890` 代理用于 git 克隆插件
 
 **Plugin Updates** (`lua/config/lazy.lua`): `checker.enabled = false` 禁用了插件自动更新检查
+
+## Claude Code 快捷键
+
+Uses `agentic.nvim` (`carlos-algms/agentic.nvim`) with Agent Client Protocol (ACP) for native Claude Code integration. Auth reuses existing `claude /login` session.
+
+**Panel Controls**:
+- `<leader>ac` - Toggle Claude panel
+- `<leader>af` - Focus/Open Claude
+- `<leader>aq` - Close Claude
+
+**Layout**:
+- `<leader>al` - Rotate layout (right ↔ bottom)
+
+**Context**:
+- `<leader>ab` - Add current buffer to Claude (normal mode)
+- `<leader>ab` - Add selection to Claude (visual mode)
+- `<leader>ap` - Post to Claude and focus
+
+**Session Management**:
+- `<leader>aor` - Restore previous session
+- `<leader>aN` - New Claude session
+
+**Generation**:
+- `<leader>aS` - Stop generation
+
+**Note**: Diff accept/reject is handled by agentic.nvim's built-in UI.
 
 ## Snacks Explorer/Picker 快捷键
 

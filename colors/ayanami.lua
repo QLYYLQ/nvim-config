@@ -1,10 +1,16 @@
 -- ~/.config/nvim/colors/ayanami.lua
--- 凌波丽配色方案 — 角色本体色卡版
+-- 凌波丽配色方案 — 双模式全色谱版
 --
--- 设计原则：分裂互补色调和 (split-complementary)
---   冷色区 (蓝/紫) → 代码结构: 关键字、函数、类型
---   暖色区 (红棕/玫瑰) → 字面量: 字符串、数字、常量 — 源自绫波的瞳色
---   中性区 (蓝灰) → UI 外观: 注释、边框、引导线
+-- 设计原则：9 色相族分离 (nine-hue-family separation)
+--   紫 (270-280)   → 关键字、装饰器        — 绫波 plugsuit 强调色
+--   蓝 (200-215)   → 函数、内置、条件、命名空间 — 绫波发色
+--   青 (172)       → 类型、构造函数          — 结构与数据之桥
+--   绿 (105-150)   → 运算符、提示、diff_add   — 生命/数学
+--   金/琥珀 (35-40) → 数字、警告             — EVA-00 强调色
+--   红橙 (0-18)    → 字符串、常量、错误       — 绫波瞳色
+--   品红 (320-325)  → 正则、转义             — 异域/模式
+--   蓝灰 (215-230)  → 注释、UI、弱化文字     — 大气层/后退感
+--   中性          → 前景、背景、边框
 --
 -- 色卡来源:
 --   Rei Ayanami:   #848db8, #98473b, #f2eded, #d36c40, #304b40
@@ -12,99 +18,213 @@
 --   Rei deep:      #181f42, #262d53, #3c4366, #545a7c, #747994, #9da1b3
 --   EVA-00:        #1d446c, #f1f1f1, #571a1a, #2986cc, #16537e
 
+local saved_bg = vim.o.background
 vim.cmd("highlight clear")
 if vim.fn.exists("syntax_on") == 1 then
   vim.cmd("syntax reset")
 end
+vim.o.background = saved_bg
 
 vim.g.colors_name = "ayanami"
-vim.o.background = "light"
+
+local is_dark = vim.o.background == "dark"
 
 -- =====================================================================
--- 调色板
+-- 调色板 — 亮色
 -- =====================================================================
-local p = {
+local light = {
   -- 背景
   bg            = "#f2eded", -- 绫波肤色浅粉白
   bg_alt        = "#f1f1f1", -- 零号机白
   bg_panel      = "#e3f1ff", -- 发色高光蓝白
 
   -- 前景
-  fg            = "#1d446c", -- 深蓝正文 [8.2:1]
-  fg_muted      = "#5a82a6", -- 次要文字 [3.2:1]
-  fg_dim        = "#747994", -- 弱化文字 [3.7:1]
-  comment       = "#848db8", -- 蓝灰注释 [2.7:1]
+  fg            = "#1e3a5c", -- 深蓝正文
+  fg_muted      = "#5a82a6", -- 次要文字
+  fg_dim        = "#747994", -- 弱化文字
+  comment       = "#848db8", -- 蓝灰注释
 
   -- 编辑器 UI
   line_nr       = "#848db8",
-  line_nr_cur   = "#4b2c6b",
+  line_nr_cur   = "#6b3fa0",
   cursorline_bg = "#e3f1ff",
   selection_bg  = "#a7cce8",
-  indent_guide  = "#d4d6e0", -- 缩进引导线（微弱）
-  indent_active = "#9da1b3", -- 活动作用域缩进
+  indent_guide  = "#d4d6e0",
+  indent_active = "#9da1b3",
 
-  -- 语法: 冷色调（代码结构）
-  keyword       = "#4b2c6b", -- 紫蓝：关键字 [9.5:1]
-  conditional   = "#545a7c", -- 深蓝灰：控制流 [5.6:1]
-  func          = "#2574b0", -- 蓝：函数名 [4.7:1]
-  identifier    = "#1d446c", -- 深蓝：变量名 [8.2:1]
-  type          = "#16537e", -- 更深蓝：类型名 [6.8:1]
-  builtin       = "#2574b0", -- 蓝：内置函数
-  operator      = "#304b40", -- 深青绿：运算符 [7.8:1]
-  namespace     = "#3c4366", -- 炭蓝：模块/命名空间 [7.1:1]
-  decorator     = "#545a7c", -- 深蓝灰：装饰器 [5.6:1]
+  -- 语法: 紫色族 — 关键字/装饰器 (plugsuit accent)
+  keyword       = "#6b3fa0", -- 饱和紫：关键字
+  decorator     = "#8b5fa0", -- 浅紫：装饰器
 
-  -- 语法: 暖色调（字面量 — 绫波瞳色）
-  string        = "#8b4049", -- 深玫瑰：字符串 [5.3:1]
-  number        = "#9c5640", -- 红棕：数字 [4.6:1]
-  constant      = "#98473b", -- 瞳色红棕：常量 [5.1:1]
-  regex         = "#7a3b52", -- 深玫瑰：正则 [6.4:1]
-  escape        = "#6b3040", -- 暗玫瑰：转义字符 [7.5:1]
+  -- 语法: 蓝色族 — 函数/内置/条件/命名空间 (发色)
+  func          = "#1a6db5", -- 深蓝：函数名
+  builtin       = "#3070a8", -- 柔蓝：内置函数
+  conditional   = "#2e6f9e", -- 青蓝：控制流
+  namespace     = "#3c4366", -- 炭蓝：模块/命名空间
+  identifier    = "#1e3a5c", -- 深蓝：变量名
+
+  -- 语法: 青色族 — 类型 (结构桥梁)
+  type          = "#0e7a6d", -- 青：类型名
+
+  -- 语法: 绿色族 — 运算符 (生命/数学)
+  operator      = "#4a6741", -- 清绿：运算符
+
+  -- 语法: 金/琥珀族 — 数字 (EVA-00)
+  number        = "#b07328", -- 金琥珀：数字
+
+  -- 语法: 红橙族 — 字符串/常量 (瞳色)
+  string        = "#a8432e", -- 红橙：字符串
+  constant      = "#984040", -- 真红：常量
+
+  -- 语法: 品红族 — 正则/转义 (异域)
+  regex         = "#8f3a6e", -- 品红：正则
+  escape        = "#7a3460", -- 深品红：转义字符
 
   -- 诊断
-  error         = "#571a1a", -- 深红 [11.5:1]
-  warning       = "#d36c40", -- 橙红（图标用）[3.0:1]
-  warning_text  = "#b35a32", -- 深橙（文字用）[4.8:1]
+  error         = "#c43030", -- 亮红
+  warning       = "#d36c40", -- 橙红（图标用）
+  warning_text  = "#b35a32", -- 深橙（文字用）
   info          = "#2986cc", -- 蓝
-  hint          = "#304b40", -- 深青绿
+  hint          = "#387858", -- 清绿
+
+  -- 诊断背景
+  diag_warn_bg  = "#f0ebe4", -- 警告虚拟文本背景
 
   -- Diff / Git
-  diff_add      = "#304b40",
+  diff_add      = "#387858",
   diff_change   = "#2986cc",
-  diff_delete   = "#571a1a",
-  diff_add_bg   = "#e0ede6", -- 柔绿背景
-  diff_change_bg = "#dde8f4", -- 柔蓝背景
-  diff_delete_bg = "#f0e0e0", -- 柔粉背景
+  diff_delete   = "#c43030",
+  diff_add_bg   = "#e0ede6",
+  diff_change_bg = "#dde8f4",
+  diff_delete_bg = "#f0e0e0",
 
-  git_add       = "#304b40",
+  git_add       = "#387858",
   git_change    = "#2986cc",
-  git_delete    = "#571a1a",
+  git_delete    = "#c43030",
 
   -- UI 元素
   statusline_bg     = "#f1f1f1",
-  statusline_fg     = "#1d446c",
+  statusline_fg     = "#1e3a5c",
   statusline_fg_dim = "#5a82a6",
 
   pmenu_bg      = "#e3f1ff",
   pmenu_sel     = "#a7cce8",
-  border        = "#9da1b3", -- 柔蓝灰边框
-  border_focus  = "#525252", -- 聚焦边框
+  border        = "#9da1b3",
+  border_focus  = "#525252",
 
-  -- 搜索（蓝色调取代黄色）
-  search_bg     = "#c8d5e8", -- 钢蓝洗
-  search_fg     = "#1d446c", -- 深蓝
-  incsearch_bg  = "#9AA3D2", -- 发色中间调紫蓝
-  incsearch_fg  = "#000000", -- 黑色
+  -- 搜索
+  search_bg     = "#c8d5e8",
+  search_fg     = "#1e3a5c",
+  incsearch_bg  = "#9AA3D2",
+  incsearch_fg  = "#000000",
 
   -- 附加 UI
   match_paren_bg = "#c8d5e8",
   folded_bg     = "#e8ecf4",
   folded_fg     = "#545a7c",
-  title         = "#4b2c6b", -- 标题用紫色
-
-  -- 特殊
-  none          = "NONE",
+  title         = "#6b3fa0",
 }
+
+-- =====================================================================
+-- 调色板 — 暗色 (Rei-inspired dark)
+-- =====================================================================
+local dark = {
+  -- 背景
+  bg            = "#141d2b", -- 深海军蓝（发色暗影）
+  bg_alt        = "#1a2436", -- 稍亮替代背景
+  bg_panel      = "#1e2a3e", -- 面板背景
+
+  -- 前景
+  fg            = "#c8cdd5", -- 冷灰白正文
+  fg_muted      = "#8a95a8", -- 次要文字
+  fg_dim        = "#5e6b80", -- 弱化文字
+  comment       = "#5e6b80", -- 蓝灰注释（斜体补足对比度）
+
+  -- 编辑器 UI
+  line_nr       = "#4a5568",
+  line_nr_cur   = "#c0a0e0",
+  cursorline_bg = "#1e2a3e",
+  selection_bg  = "#2a3f5c",
+  indent_guide  = "#283248",
+  indent_active = "#3a4a60",
+
+  -- 语法: 紫色族 — 关键字/装饰器 (plugsuit accent)
+  keyword       = "#c0a0e0", -- 薰衣草：关键字
+  decorator     = "#b090d0", -- 柔紫：装饰器
+
+  -- 语法: 蓝色族 — 函数/内置/条件/命名空间 (发色)
+  func          = "#7aafe0", -- 淡蓝：函数名
+  builtin       = "#6a9fd0", -- 柔蓝：内置函数
+  conditional   = "#68a8d0", -- 青蓝：控制流
+  namespace     = "#8898b8", -- 柔灰蓝：模块/命名空间
+  identifier    = "#c8cdd5", -- 同前景：变量名
+
+  -- 语法: 青色族 — 类型 (结构桥梁)
+  type          = "#6ec8b8", -- 水色：类型名
+
+  -- 语法: 绿色族 — 运算符 (生命/数学)
+  operator      = "#88b878", -- 鼠尾草绿：运算符
+
+  -- 语法: 金/琥珀族 — 数字 (EVA-00)
+  number        = "#d8b060", -- 金：数字
+
+  -- 语法: 红橙族 — 字符串/常量 (瞳色)
+  string        = "#e09070", -- 鲑鱼色：字符串
+  constant      = "#d88888", -- 玫瑰：常量
+
+  -- 语法: 品红族 — 正则/转义 (异域)
+  regex         = "#c878a8", -- 粉品红：正则
+  escape        = "#b868a0", -- 深粉品红：转义字符
+
+  -- 诊断
+  error         = "#e05050", -- 亮红
+  warning       = "#e09050", -- 橙
+  warning_text  = "#d8a048", -- 金橙（文字用）
+  info          = "#68a8e0", -- 淡蓝
+  hint          = "#70c098", -- 薄荷绿
+
+  -- 诊断背景
+  diag_warn_bg  = "#2a2420", -- 暗暖色背景
+
+  -- Diff / Git
+  diff_add      = "#70c098",
+  diff_change   = "#68a8e0",
+  diff_delete   = "#e05050",
+  diff_add_bg   = "#1a2e28",
+  diff_change_bg = "#1a2538",
+  diff_delete_bg = "#2e1a1a",
+
+  git_add       = "#70c098",
+  git_change    = "#68a8e0",
+  git_delete    = "#e05050",
+
+  -- UI 元素
+  statusline_bg     = "#1a2436",
+  statusline_fg     = "#c8cdd5",
+  statusline_fg_dim = "#8a95a8",
+
+  pmenu_bg      = "#1e2a3e",
+  pmenu_sel     = "#2a3f5c",
+  border        = "#3a4a60",
+  border_focus  = "#8a95a8",
+
+  -- 搜索
+  search_bg     = "#2a3f5c",
+  search_fg     = "#c8cdd5",
+  incsearch_bg  = "#4a3a6c",
+  incsearch_fg  = "#e0e0e0",
+
+  -- 附加 UI
+  match_paren_bg = "#2a3f5c",
+  folded_bg     = "#1e2a3e",
+  folded_fg     = "#8a95a8",
+  title         = "#c0a0e0",
+}
+
+-- =====================================================================
+-- 选择调色板
+-- =====================================================================
+local p = is_dark and dark or light
 
 local function hi(group, opts)
   vim.api.nvim_set_hl(0, group, opts)
@@ -414,7 +534,7 @@ hi("DiagnosticInfo",           { fg = p.info })
 hi("DiagnosticHint",           { fg = p.hint })
 
 hi("DiagnosticVirtualTextError", { fg = p.error, bg = p.diff_delete_bg })
-hi("DiagnosticVirtualTextWarn",  { fg = p.warning_text, bg = "#f0ebe4" })
+hi("DiagnosticVirtualTextWarn",  { fg = p.warning_text, bg = p.diag_warn_bg })
 hi("DiagnosticVirtualTextInfo",  { fg = p.info, bg = p.diff_change_bg })
 hi("DiagnosticVirtualTextHint",  { fg = p.hint, bg = p.diff_add_bg })
 
@@ -756,3 +876,19 @@ hi("texCiteArg",      { fg = p.constant })
 hi("texPartArgTitle", { fg = p.title, bold = true })
 hi("texFileArg",      { fg = p.string })
 hi("texComment",      { fg = p.comment, italic = true })
+
+-- =====================================================================
+-- OptionSet 自动命令 — 切换 background 时重新加载配色
+-- =====================================================================
+
+local augroup = vim.api.nvim_create_augroup("AyanamiColorscheme", { clear = true })
+vim.api.nvim_create_autocmd("OptionSet", {
+  group = augroup,
+  pattern = "background",
+  callback = function()
+    if vim.g.colors_name ~= "ayanami" then return end
+    vim.schedule(function()
+      vim.cmd("colorscheme ayanami")
+    end)
+  end,
+})
